@@ -1,17 +1,20 @@
 class Solution {
 public:
     vector<int> countBits(int n) {
-       std::vector<int> dp(n + 1, 0);
-        int sub = 1;
+        vector<int> ans;
+		
 
-        for (int i = 1; i <= n; i++) {
-            if (sub * 2 == i) {
-                sub = i;
+        for(int i = 0; i<=n; i++)
+        {
+            int sum = 0;
+            int num = i;
+            while(num != 0)
+            {
+                sum += num%2;
+                num = num/2;
             }
-
-            dp[i] = dp[i - sub] + 1;
+            ans.push_back(sum);
         }
-
-        return dp;        
+        return ans;
     }
 };
